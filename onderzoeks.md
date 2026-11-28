@@ -1,13 +1,13 @@
-#  power Bi TMD Locks 
+# Power BI-dashboard TMD Locks
 
-| Information | Details |
+| Onderdeel | Gegevens |
 |---|---|
-| auteur | Hugo Janse |
-| Datum | 15-11-2026 |
-| Versie | 1.5|1.4|26-11-2026| - verbeteren||
-| classificatie | Intern |
-| client | Leonard Heuker of hoek |
-| Bedrijf | TMD Locks ||1.4|26-11-2026| - verbeteren|
+| Auteur | Hugo Janse |
+| Datum | 29-11-2026 |
+| Versie | 1.7 |
+| Classificatie | Intern |
+| Opdrachtgever | Leonard Heuker of Hoek |
+| Bedrijf | TMD Locks |
 
 ## Voorwoord
 Voor u ligt mijn stageonderzoeksrapport, geschreven in het kader van mijn HBO-ICT-opleiding aan de Hogeschool van Amsterdam. Mijn naam is Hugo Janse en sinds 1 september 2026 loop ik stage bij TMD Locks, een onderdeel van TMD Security.
@@ -34,7 +34,7 @@ Het doel van het onderzoek was om vast te stellen welke bedrijfsgegevens en Key 
 
 Hiervoor zijn vijf semigestructureerde interviews afgenomen met medewerkers van verschillende afdelingen. Daaruit bleek dat medewerkers veel tijd kwijt zijn aan het handmatig verzamelen en verwerken van informatie. Een voorraadanalyse kost ongeveer twee uur, de accountmanager B2B Sales besteedt drie tot vier uur per week aan dealerinformatie en de Managing Director besteedde ongeveer zes uur per week aan het bijhouden van Excel-bestanden.
 
-De informatiebehoeften verschillen per afdeling, maar een aantal KPI's werd door meerdere medewerkers genoemd: verkoopaantallen, de verdeling tussen B2B en B2C, de vergelijking tussen gerealiseerde verkoop en forecast en de performance-marketingkosten per verkocht B2C-slot. Daarnaast heeft B2B Sales behoefte aan inzicht in de doorverkoop en voorraad bij dealers, en Customer Support aan de actuele productvoorraad en een besteladvies. Specifieke voorkeuren voor grafiektypen of visualisaties zijn in de interviews niet naar voren gekomen.
+De informatiebehoeften verschillen per afdeling, maar een aantal KPI's werd door meerdere medewerkers genoemd: verkoopaantallen, de verdeling tussen B2B en B2C, de vergelijking tussen gerealiseerde verkoop en forecast en de performance-marketingkosten per verkocht B2C-slot. Daarnaast heeft B2B Sales behoefte aan inzicht in de doorverkoop en voorraad bij dealers, en Customer Support aan de actuele productvoorraad en een besteladvies. Specifieke voorkeuren voor grafiektypen of visualisaties zijn in de interviews niet naar voren gekomen. Voor de presentatie zijn daarom ontwerpprincipes uit de theorie gebruikt, zoals de belangrijkste KPI's linksboven plaatsen en iedere pagina zoveel mogelijk op één scherm houden.
 
 Op basis van deze resultaten wordt aanbevolen om één centraal Power BI-rapport te ontwikkelen met afzonderlijke pagina's per afdeling en onderwerp: een salesoverzicht, aparte pagina's voor B2B en B2C, en pagina's voor forecast, finance, voorraad en dealervoorraad. Op elke pagina staan de belangrijkste KPI's direct zichtbaar.
 
@@ -80,7 +80,8 @@ Door bedrijfsgegevens centraal beschikbaar te maken en berekeningen te automatis
   - [7.6 Discussie](#76-discussie)
 - [8. Aanbevelingen](#8-aanbevelingen)
   - [8.1 Indeling van het Power BI-dashboard](#81-indeling-van-het-power-bi-dashboard)
-  - [8.2 Samenvatting van de aanbevelingen](#82-samenvatting-van-de-aanbevelingen)
+  - [8.2 Vervolgstappen](#82-vervolgstappen)
+  - [8.3 Samenvatting van de aanbevelingen](#83-samenvatting-van-de-aanbevelingen)
 - [9. Bronnen](#9-bronnen)
 - [10. AI-verantwoording](#10-ai-verantwoording)
 - [Bijlage A: Begrippenlijst](#bijlage-a-begrippenlijst)
@@ -88,6 +89,7 @@ Door bedrijfsgegevens centraal beschikbaar te maken en berekeningen te automatis
 - [Bijlage C: Gewenste KPI's per functie](#bijlage-c-gewenste-kpis-per-functie)
 - [Bijlage D: MoSCoW-indeling van de KPI's](#bijlage-d-moscow-indeling-van-de-kpis)
 - [Bijlage E: Beschikbaarheid van gegevens per KPI](#bijlage-e-beschikbaarheid-van-gegevens-per-kpi)
+- [Bijlage F: Indeling van het dashboard per pagina](#bijlage-f-indeling-van-het-dashboard-per-pagina)
 - [Versiebeheer](#versiebeheer)
 
 ---
@@ -195,21 +197,21 @@ Welke bedrijfsgegevens, KPI’s en presentatie-eisen moet TMD Locks opnemen in e
 
 4. In welke systemen zijn de gegevens voor de gewenste KPI's beschikbaar en kunnen deze in Power BI worden geladen en berekend?
 
-Samen geven de deelvragen richting aan het onderzoek en helpen zij om de hoofdvraag te beantwoorden. Het volgende hoofdstuk beschrijft de onderzoeksmethode waarmee de benodigde informatie wordt verzameld en geanalyseerd.
+Samen geven de deelvragen richting aan het onderzoek en helpen zij om de hoofdvraag te beantwoorden. Deelvraag 1 tot en met 3 worden beantwoord met interviews, waarbij voor deelvraag 3 ook de theorie uit hoofdstuk 3 is gebruikt. Deelvraag 4 wordt beantwoord met een data-inventarisatie. Het volgende hoofdstuk beschrijft deze methoden.
 
 ## 5. Onderzoek
 
-Dit hoofdstuk beschrijft de onderzoeksmethoden die in dit onderzoek zijn gebruikt. Eerst wordt toegelicht hoe de interviews zijn uitgevoerd en geanalyseerd en wordt de interviewleidraad weergegeven. Daarna wordt beschreven hoe met een data-inventarisatie is onderzocht welke gegevens beschikbaar zijn in Exact Online en Power BI.
+Dit hoofdstuk beschrijft de onderzoeksmethoden die in dit onderzoek zijn gebruikt. Eerst wordt toegelicht hoe de interviews zijn uitgevoerd en geanalyseerd en wordt de interviewleidraad weergegeven. Daarna wordt beschreven hoe met een data-inventarisatie is onderzocht welke gegevens beschikbaar zijn in Exact Online en Power BI. Daarnaast is deskresearch gedaan naar KPI's, dashboardontwerp en prioriteren; deze literatuur vormt het theoretisch kader in hoofdstuk 3 en is gebruikt om de interviewresultaten te beoordelen en te vertalen naar aanbevelingen.
 
 ### 5.1 Onderzoeksmethode
 
-Om de informatiebehoeften van de verschillende afdelingen binnen TMD Locks in kaart te brengen, is gebruikgemaakt van semigestructureerde interviews. Hiervoor zijn vijf medewerkers geïnterviewd, onder wie de opdrachtgever.
+Om de informatiebehoeften van de verschillende afdelingen binnen TMD Locks in kaart te brengen, is gebruikgemaakt van semigestructureerde interviews. Hiervoor zijn vijf medewerkers geïnterviewd, onder wie de opdrachtgever. Zij zijn gekozen omdat zij samen de afdelingen uit Tabel B1 vertegenwoordigen en zelf met de bedrijfsgegevens werken.
 
 Bij een semigestructureerd interview wordt gewerkt met een vooraf opgestelde vragenlijst, waarbij ruimte blijft om aanvullende vragen te stellen en dieper in te gaan op de antwoorden van de geïnterviewde (The Open University, 2025). Deze methode maakt het mogelijk om de resultaten van verschillende interviews met elkaar te vergelijken, terwijl er tegelijkertijd aandacht kan worden besteed aan de specifieke werkzaamheden en informatiebehoeften van iedere afdeling (Verhoeven, 2022).
 
 Voor dit onderzoek is één algemene interviewleidraad opgesteld, met ruimte voor afdelingsspecifieke vragen. Tijdens de interviews is onderzocht welke bedrijfsgegevens medewerkers gebruiken, waarvoor zij Exact Online gebruiken, welke knelpunten zij ervaren en welke KPI's voor hun werkzaamheden belangrijk zijn. Daarnaast is gevraagd welke informatie zij het belangrijkst vinden om in één oogopslag te kunnen zien.
 
-Alle interviews zijn op 10 november 2026 live afgenomen. Daarna zijn de antwoorden tot en met 13 november 2026 uitgewerkt tot een interviewverslag per respondent. Het verslag is na afloop aan iedere respondent voorgelegd. Alle vijf respondenten hebben bevestigd dat de inhoud juist is.
+Alle interviews zijn op 10 november 2026 live afgenomen en met toestemming van de respondenten opgenomen. Op basis van de opnames is per interview een transcript gemaakt, dat tot en met 13 november 2026 is uitgewerkt tot een interviewverslag per respondent. Het verslag is na afloop aan iedere respondent voorgelegd. Alle vijf respondenten hebben bevestigd dat de inhoud juist is.
 
 De investeerders zijn niet geïnterviewd, omdat zij indirect betrokken zijn en geen dagelijkse toegang tot het dashboard hebben. De Managing Director bepaalt welke informatie zij te zien krijgen en sprak namens hen.
 
@@ -221,7 +223,7 @@ Na het afnemen van de interviews zijn de antwoorden per afdeling verzameld en ge
 
 De resultaten zijn vervolgens samengevoegd tot één overzicht waarin de belangrijkste KPI's en wensen van de verschillende afdelingen zijn opgenomen.
 
-Op basis van deze resultaten wordt in dit onderzoeksrapport een voorstel gedaan voor de KPI's, functionaliteiten en presentatie van het Power BI-dashboard. Het onderzoeksrapport wordt voorgelegd aan de opdrachtgever, Leonard Heuker of Hoek. Naar aanleiding van dit rapport beslist de opdrachtgever welke voorgestelde KPI's en functionaliteiten worden opgenomen en welke prioriteit krijgen.
+De antwoorden zijn geordend in vier thema's die aansluiten bij de interviewvragen: huidige werkwijze, tijdsbesteding en knelpunten, gewenste informatie en KPI's, en prioriteiten. Deze thema's vormen paragraaf 6.1 tot en met 6.5. KPI's met dezelfde betekenis zijn samengevoegd; zo zijn "aantal verkochte sloten per maand" (Head of Finance) en "aantal verkochte sloten per periode" (CTO) samengevoegd tot "verkoopaantallen per periode". Daarna is per KPI vastgelegd welke functies deze noemden (Tabel C1) en is de top drie per functie gebruikt voor de prioritering (paragraaf 6.5).
 
 ### 5.3 Interviewleidraad
 
@@ -284,7 +286,7 @@ De Managing Director gebruikte Exact Online voornamelijk voor financiële inform
 
 ### 6.2 Knelpunten in de huidige werkwijze
 
-Een terugkerend knelpunt is de tijd die medewerkers besteden aan het verzamelen, combineren en analyseren van bedrijfsgegevens.
+Een terugkerend knelpunt is de tijd die medewerkers besteden aan het verzamelen, combineren en analyseren van bedrijfsgegevens, tijd die zij niet aan hun eigenlijke werkzaamheden kunnen besteden.
 
 De Customer Support Manager geeft aan dat een voorraadanalyse ongeveer twee uur kan kosten. Hierbij moeten gegevens uit verschillende overzichten worden gecombineerd en verwerkt in Excel.
 
@@ -332,7 +334,9 @@ Daarnaast bestaan er specifieke informatiebehoeften die vooral voor één afdeli
 
 In paragraaf 6.4 zijn alle KPI's en functionaliteiten beschreven die tijdens de interviews zijn genoemd (zie Tabel C1). Om te bepalen welke KPI's de hoogste prioriteit hebben, is aan iedere medewerker gevraagd welke drie gegevens of KPI's zij het belangrijkst vinden om in één oogopslag te kunnen zien.
 
-De antwoorden zijn samengevoegd in onderstaande tabel.
+De antwoorden zijn samengevoegd in Tabel 1.
+
+**Tabel 1.** Top drie van KPI's per functie
 
 | Functie | Prioriteit 1 | Prioriteit 2 | Prioriteit 3 |
 |---|---|---|---|
@@ -343,7 +347,7 @@ De antwoorden zijn samengevoegd in onderstaande tabel.
 | Customer Support Manager | Actuele productvoorraad | Verkoopaantallen | Besteladvies |
 
 
-Uit de resultaten blijkt dat verkoopaantallen voor meerdere medewerkers een belangrijke KPI vormen. Daarnaast worden marketingprestaties en de vergelijking met de forecast door verschillende medewerkers genoemd.
+Uit Tabel 1 blijkt dat verkoopaantallen voor meerdere medewerkers een belangrijke KPI vormen. Daarnaast worden marketingprestaties en de vergelijking met de forecast door verschillende medewerkers genoemd.
 
 Om te voorkomen dat het Power BI-dashboard te veel informatie tegelijkertijd toont, wordt in het voorstel rekening gehouden met deze prioriteiten. Voorgesteld wordt om de belangrijkste KPI's een prominente plaats op de bijbehorende dashboardpagina's te geven. Overige informatie kan op onderliggende pagina's worden weergegeven.
 
@@ -426,7 +430,9 @@ De geïnterviewde medewerkers hebben voornamelijk behoefte aan een overzichtelij
 
 Tijdens de interviews lag de nadruk voornamelijk op welke informatie medewerkers nodig hebben en welke KPI's zij het belangrijkst vinden. In de interviewverslagen zijn geen specifieke voorkeuren voor grafiektypen of visualisaties vastgelegd.
 
-Op basis hiervan kan worden geconcludeerd dat het Power BI-dashboard vooral moet worden ingericht rondom de informatiebehoeften en prioriteiten van de verschillende afdelingen. De belangrijkste KPI's moeten in één oogopslag zichtbaar zijn, terwijl aanvullende informatie op een gestructureerde manier toegankelijk blijft.
+Hoewel tijdens de interviews geen specifieke eisen aan de presentatie aan bod zijn gekomen, geeft de theorie uit paragraaf 3.3 hiervoor wel richtlijnen. De belangrijkste informatie staat op de opvallendste plek, meestal linksboven, een dashboard bevat zo weinig mogelijk ruis en de informatie past zoveel mogelijk op één scherm (Few, 2013). Daarnaast moet het type visualisatie passen bij de gegevens: KPI-kaarten voor belangrijke losse waarden en staaf- of kolomdiagrammen om waarden te vergelijken. Ook moet een dashboard consequent zijn in schaal, volgorde en kleurgebruik (Microsoft, z.d.).
+
+Op basis van de interviews en de theorie kan worden geconcludeerd dat het Power BI-dashboard vooral moet worden ingericht rondom de informatiebehoeften en prioriteiten van de verschillende afdelingen. De belangrijkste KPI's moeten in één oogopslag zichtbaar zijn, terwijl aanvullende informatie op een gestructureerde manier toegankelijk blijft. Bij de inrichting worden de hierboven genoemde ontwerpprincipes gebruikt, zoals de belangrijkste KPI's linksboven plaatsen en iedere pagina zoveel mogelijk op één scherm houden.
 
 ### 7.4 Deelvraag 4
 
@@ -450,7 +456,7 @@ Tijdens de interviews zijn de belangrijkste informatiebehoeften en KPI's van de 
 
 Daarnaast hebben de verschillende afdelingen specifieke informatiebehoeften. Voor B2B Sales zijn de doorverkoop per dealer, de gemiddelde maandelijkse doorverkoop en de voorraadpositie bij dealers belangrijk. Voor Customer Support ligt de nadruk op actuele productvoorraad, verkoophistorie en besteladvies. Ook verkoopgegevens per periode, land, verkoopkanaal en productvariant en inzicht in ROAS worden meegenomen in het voorstel. Uit de data-inventarisatie blijkt bovendien dat alle voorgestelde KPI's met de gegevens uit Exact Online en Excel in Power BI kunnen worden weergegeven.
 
-Uit de interviews blijkt daarnaast dat medewerkers behoefte hebben aan een duidelijke en gestructureerde weergave van bedrijfsinformatie. Daarom wordt voorgesteld om de belangrijkste KPI's per afdeling direct zichtbaar te maken op de bijbehorende dashboardpagina's. Aanvullende informatie kan op onderliggende pagina's worden weergegeven. In de interviewverslagen zijn geen specifieke voorkeuren voor grafiektypen of visualisaties vastgelegd.
+Uit de interviews blijkt daarnaast dat medewerkers behoefte hebben aan een duidelijke en gestructureerde weergave van bedrijfsinformatie. Daarom wordt voorgesteld om de belangrijkste KPI's per afdeling direct zichtbaar te maken op de bijbehorende dashboardpagina's. Aanvullende informatie kan op onderliggende pagina's worden weergegeven. In de interviewverslagen zijn geen specifieke voorkeuren voor grafiektypen of visualisaties vastgelegd. Daarom worden bij de inrichting de ontwerpprincipes uit paragraaf 3.3 gebruikt (Few, 2013; Microsoft, z.d.).
 
 Geconcludeerd kan worden dat het voorstel voor het Power BI-dashboard zowel gezamenlijke als afdelingsspecifieke bedrijfsgegevens en KPI's moet bevatten. Door de informatiebehoeften en prioriteiten van medewerkers als uitgangspunt te nemen, kan de presentatie worden afgestemd op hun werkzaamheden.
 
@@ -471,32 +477,27 @@ Uit de interviews is gebleken dat de informatiebehoeften per afdeling verschille
 
 ### 8.1 Indeling van het Power BI-dashboard
 
-Voor de inrichting van het Power BI-dashboard worden afzonderlijke pagina's per afdeling en onderwerp voorgesteld, waarop de belangrijkste KPI's overzichtelijk worden weergegeven.
+Voorgesteld wordt om het rapport op te delen in zeven pagina's: een salesoverzicht, een B2B-pagina, een B2C-pagina, een forecastpagina, een Finance-pagina, een voorraadpagina en een dealerpagina. Tabel F1 in Bijlage F laat per pagina de doelgroep, de KPI's, de databron en de MoSCoW-prioriteit zien. Op iedere pagina staan de belangrijkste KPI's linksboven en past de informatie zoveel mogelijk op één scherm (Few, 2013).
 
-Voor de afdeling Sales wordt een algemene overzichtspagina voorgesteld waarop de totale verkoopprestaties zichtbaar zijn. Hierin worden onder andere de totale verkoopaantallen en de verdeling tussen B2B en B2C opgenomen. Om beide verkooptypen uitgebreider te kunnen analyseren, wordt voorgesteld om B2B en B2C daarnaast ieder een eigen pagina te geven met de bijbehorende KPI's.
+Het salesoverzicht toont de totale verkoop, de verdeling tussen B2B en B2C en de verkoop per land. De B2B-pagina laat de verkoop aan dealers en de totale doorverkoop aan eindklanten zien, de B2C-pagina de verkoop- en marketingprestaties. Op de Finance-pagina komen de maandelijkse verkoopaantallen, de B2B/B2C-verdeling en de vergelijking met de forecast samen.
 
-Op de B2C-pagina wordt voorgesteld om ook de performance-marketingkosten per verkocht B2C-slot, ROAS en de verkoopprestaties per verkoopkanaal weer te geven. Daarmee biedt deze pagina inzicht in zowel verkoop- als marketingprestaties.
+De voorraadpagina en de dealerpagina bevatten vooral leading indicatoren (paragraaf 3.1). De voorraadpagina toont de actuele voorraad, de verkoopaantallen per productvariant en een besteladvies, zodat voorraadtekorten worden gesignaleerd voordat sloten niet meer leverbaar zijn. De dealerpagina toont per dealer de doorverkoop, de gemiddelde maandelijkse verkoop en de geschatte voorraad, zodat B2B Sales op tijd contact kan opnemen voor een herhaalbestelling.
 
-Een aparte forecastpagina wordt voorgesteld om inzicht te geven in de voortgang ten opzichte van de verkoopdoelstellingen. Hier worden de daadwerkelijke verkoopresultaten vergeleken met de vooraf opgestelde forecast. Als verdere uitwerking wordt voorgesteld om het behaalde percentage van de doelstelling, het resterende aantal te verkopen sloten en het benodigde gemiddelde aantal verkopen per resterende dag van de forecastperiode te tonen. Zo kan de organisatie beoordelen of de verkopen op schema liggen. Hierdoor wordt de forecast niet alleen achteraf gebruikt, maar ook als leading indicator om tijdens de periode bij te sturen.
+Op de forecastpagina wordt de daadwerkelijke verkoop vergeleken met de forecast. Als eigen toevoeging, die niet in de interviews is genoemd, wordt voorgesteld om ook het behaalde percentage van de doelstelling, het resterende aantal te verkopen sloten en het benodigde gemiddelde aantal verkopen per resterende dag te tonen. Zo wordt de forecast ook een leading indicator, waarmee tijdens de periode kan worden bijgestuurd (Parmenter, 2020).
 
-Voor Finance wordt een eigen pagina voorgesteld waarin de belangrijkste financiële en commerciële gegevens samenkomen. Op deze manier krijgt de afdeling inzicht in de KPI's die nodig zijn om de prestaties van TMD Locks te beoordelen, zoals maandelijkse verkoopaantallen, de verdeling tussen B2B en B2C en de vergelijking met de forecast.
+### 8.2 Vervolgstappen
 
-Ook voor voorraadbeheer en inkoop wordt een eigen pagina voorgesteld. Op deze pagina worden de actuele voorraadstanden, historische verkoopaantallen en verkoopontwikkelingen weergegeven. Met deze informatie kan eventueel een besteladvies worden ontwikkeld om beter te bepalen welke producten en aantallen moeten worden ingekocht. Omdat de actuele voorraad en het besteladvies leading indicatoren zijn, kan deze pagina helpen om voorraadtekorten te signaleren voordat sloten niet meer leverbaar zijn.
+Voor de bouw van het dashboard worden de volgende stappen voorgesteld:
 
-Een afzonderlijke pagina voor de voorraad bij dealers wordt voorgesteld om te laten zien hoeveel sloten dealers naar schatting nog op voorraad hebben en hoeveel zij hebben doorverkocht. Hierdoor kan B2B Sales sneller bepalen welke dealers mogelijk nieuwe voorraad nodig hebben en wanneer contact kan worden opgenomen voor een herhaalbestelling. Ook deze informatie is leading: B2B Sales kan actie ondernemen voordat een dealer zonder voorraad zit.
+1. **Voorstel vaststellen.** Het rapport wordt voorgelegd aan de opdrachtgever, die bepaalt welke KPI's en pagina's worden overgenomen en of de MoSCoW-indeling uit paragraaf 6.5 klopt.
+2. **Eerst de Must have-KPI's bouwen.** Zo krijgt iedere afdeling vanaf het begin haar belangrijkste KPI: de verkoopaantallen op het salesoverzicht, de performance-marketingkosten per B2C-slot op de B2C-pagina, de forecastpagina, de doorverkoop per dealer op de dealerpagina en de actuele productvoorraad op de voorraadpagina. Daarna volgen de Should have- en Could have-KPI's.
+3. **Per pagina testen met de gebruikers.** Iedere pagina wordt na het bouwen voorgelegd aan de medewerkers die de pagina gebruiken. Zij beoordelen of de juiste KPI's zichtbaar zijn en of de pagina duidelijk is. Ook de grafiektypen worden dan samen bepaald. Met hun feedback wordt de pagina aangepast en opnieuw getoetst.
+4. **Cijfers controleren.** Tijdens de bouw wordt gecontroleerd of de KPI's in Power BI overeenkomen met de gegevens in Exact Online.
+5. **Tijdsbesparing meten.** Enkele weken na de ingebruikname wordt aan dezelfde medewerkers gevraagd hoeveel tijd zij nog kwijt zijn aan het verzamelen van informatie. Dit wordt vergeleken met de huidige situatie: ongeveer twee uur per voorraadanalyse, drie tot vier uur per week voor dealerinformatie en ongeveer zes uur per week voor de Managing Director.
 
-Met deze indeling krijgt iedere afdeling toegang tot de informatie die voor haar werkzaamheden relevant is, terwijl de benodigde bedrijfsgegevens binnen één centrale rapportageomgeving beschikbaar zijn. Door gegevens en KPI's in Power BI samen te brengen en berekeningen te automatiseren, kunnen handmatige werkzaamheden worden verminderd. Wanneer de gegevens en berekeningen correct zijn ingericht en gecontroleerd, kan dit bijdragen aan een betrouwbaardere en efficiëntere informatievoorziening binnen TMD Locks.
+### 8.3 Samenvatting van de aanbevelingen
 
-### 8.2 Samenvatting van de aanbevelingen
-
-Samenvattend wordt aanbevolen om één centraal Power BI-rapport te ontwikkelen met pagina's per afdeling en onderwerp. Op deze pagina's worden de bijbehorende KPI's en bedrijfsgegevens overzichtelijk weergegeven. Hierdoor kunnen medewerkers de voor hen relevante informatie snel terugvinden en de belangrijkste prestaties in één oogopslag beoordelen.
-
-Door de bedrijfsgegevens centraal beschikbaar te maken en berekeningen zoveel mogelijk te automatiseren, kan de tijd die medewerkers besteden aan het handmatig verzamelen en verwerken van informatie worden verminderd. Daarnaast kan dit bij een correcte inrichting en controle de kans op fouten door handmatige berekeningen verkleinen.
-
-Op deze manier sluit het voorstel voor het Power BI-dashboard aan bij de informatiebehoeften die tijdens de interviews naar voren zijn gekomen en kan het de verschillende afdelingen ondersteunen bij hun dagelijkse werkzaamheden en besluitvorming.
-
-De opdrachtgever beslist op basis van dit onderzoeksrapport welke aanbevelingen worden overgenomen en welke onderdelen als eerste worden uitgewerkt.
-
+Samenvattend wordt aanbevolen om één centraal Power BI-rapport te ontwikkelen met pagina's per afdeling en onderwerp, waarop de belangrijkste KPI's in één oogopslag zichtbaar zijn. Door gegevens centraal beschikbaar te maken en berekeningen te automatiseren, kan de tijd voor het handmatig verzamelen en verwerken van informatie worden verminderd en kan bij een correcte inrichting de kans op fouten worden verkleind. Zo sluit het dashboard aan bij de informatiebehoeften die tijdens de interviews naar voren zijn gekomen.
 
 
 
@@ -648,6 +649,22 @@ Deze bijlage hoort bij paragraaf 6.6. De tabel laat per KPI of functionaliteit z
 | Verkoopaantallen per productvariant | Exact Online | Ja |
 | Besteladvies op basis van voorraad en verkoop | Exact Online (voorraad en verkoophistorie) | Ja, berekend |
 
+## Bijlage F: Indeling van het dashboard per pagina
+
+Deze bijlage hoort bij paragraaf 8.1. De tabel laat per dashboardpagina zien voor wie de pagina bedoeld is, welke KPI's erop staan met hun MoSCoW-prioriteit en uit welke bron de gegevens komen.
+
+**Tabel F1.** Indeling van het dashboard per pagina
+
+| Pagina | Doelgroep | KPI's (MoSCoW) | Databron |
+|---|---|---|---|
+| Salesoverzicht | Management, investeerders via de Managing Director | Verkoopaantallen B2B en B2C (Must), verkoopaantallen per periode (Must), verkoop per land (Could) | Exact Online |
+| B2B | Sales B2B | Verkoop aan dealers (Must), totale doorverkoop aan eindklanten (Must) | Exact Online |
+| B2C | Marketing, management | Verkoopaantallen B2C (Must), performance-marketingkosten per B2C-slot (Must), verkoop per kanaal (Should), ROAS (Could) | Exact Online |
+| Forecast | Management, Finance | Forecast versus daadwerkelijke verkoop (Must); eigen toevoeging: behaald percentage, resterende sloten, benodigd gemiddelde per dag | Excel en Exact Online |
+| Finance | Head of Finance | Maandelijkse verkoopaantallen (Must), B2B/B2C-verdeling (Must), forecast versus verkoop (Must) | Exact Online en Excel |
+| Voorraad | Customer Support, inkoop en logistiek | Actuele productvoorraad (Must), verkoopaantallen per productvariant (Could), besteladvies (Should) | Exact Online |
+| Dealer | Sales B2B | Doorverkoop per dealer (Must), gemiddelde maandelijkse verkoop per dealer (Should), voorraad bij dealers (Should) | Exact Online |
+
 ## Versiebeheer 
 |versie |datum | gedaan|
 |---|---|-----|
@@ -671,4 +688,5 @@ Deze bijlage hoort bij paragraaf 6.6. De tabel laat per KPI of functionaliteit z
 |1.2|23-11-2026| - verbeteren|
 |1.3|25-11-2026| - verbeteren|
 |1.4|26-11-2026| - verbeteren|
-|1.5|26-11-2026| - verbeteren|
+|1.5|28-11-2026| - verbeteren|
+|1.7|29-11-2026| - laatste puntjes verwerken|
