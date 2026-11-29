@@ -32,13 +32,13 @@ Dit onderzoeksrapport beschrijft een onderzoek naar een voorstel voor een Power 
 
 Het doel van het onderzoek was om vast te stellen welke bedrijfsgegevens en Key Performance Indicators (KPI's) voor de verschillende afdelingen het belangrijkst zijn en hoe deze informatie overzichtelijk kan worden weergegeven in Power BI.
 
-Hiervoor zijn vijf semigestructureerde interviews afgenomen met medewerkers van verschillende afdelingen. Daaruit bleek dat medewerkers veel tijd kwijt zijn aan het handmatig verzamelen en verwerken van informatie. Een voorraadanalyse kost ongeveer twee uur, de accountmanager B2B Sales besteedt drie tot vier uur per week aan dealerinformatie en de Managing Director besteedde ongeveer zes uur per week aan het bijhouden van Excel-bestanden.
+Hiervoor zijn vijf semigestructureerde interviews afgenomen met medewerkers van verschillende afdelingen en is een data-inventarisatie uitgevoerd. Uit de interviews bleek dat medewerkers veel tijd kwijt zijn aan het handmatig verzamelen en verwerken van informatie. Een voorraadanalyse kost ongeveer twee uur, de accountmanager B2B Sales besteedt drie tot vier uur per week aan dealerinformatie en de Managing Director besteedde ongeveer zes uur per week aan het bijhouden van Excel-bestanden.
 
 De informatiebehoeften verschillen per afdeling, maar een aantal KPI's werd door meerdere medewerkers genoemd: verkoopaantallen, de verdeling tussen B2B en B2C, de vergelijking tussen gerealiseerde verkoop en forecast en de performance-marketingkosten per verkocht B2C-slot. Daarnaast heeft B2B Sales behoefte aan inzicht in de doorverkoop en voorraad bij dealers, en Customer Support aan de actuele productvoorraad en een besteladvies. Specifieke voorkeuren voor grafiektypen of visualisaties zijn in de interviews niet naar voren gekomen. Voor de presentatie zijn daarom ontwerpprincipes uit de theorie gebruikt, zoals de belangrijkste KPI's linksboven plaatsen en iedere pagina zoveel mogelijk op één scherm houden.
 
-Op basis van deze resultaten wordt aanbevolen om één centraal Power BI-rapport te ontwikkelen met afzonderlijke pagina's per afdeling en onderwerp: een salesoverzicht, aparte pagina's voor B2B en B2C, en pagina's voor forecast, finance, voorraad en dealervoorraad. Op elke pagina staan de belangrijkste KPI's direct zichtbaar.
+Uit de data-inventarisatie bleek dat alle gewenste KPI's met gegevens uit Exact Online en Excel in Power BI kunnen worden weergegeven, al moet een deel worden berekend en moet de forecast handmatig worden bijgewerkt. Op basis van deze resultaten wordt aanbevolen om één centraal Power BI-rapport te ontwikkelen met afzonderlijke pagina's per afdeling en onderwerp: een salesoverzicht, aparte pagina's voor B2B en B2C, en pagina's voor forecast, Finance, voorraad en dealers. Op elke pagina staan de belangrijkste KPI's direct zichtbaar.
 
-Door bedrijfsgegevens centraal beschikbaar te maken en berekeningen te automatiseren, krijgen medewerkers sneller inzicht in de informatie die voor hun werk relevant is. Dit vermindert handmatig werk en verkleint de kans op menselijke fouten.
+Door bedrijfsgegevens centraal beschikbaar te maken en berekeningen te automatiseren, krijgen medewerkers sneller inzicht in de informatie die voor hun werk relevant is. Dit kan handmatig werk verminderen en de kans op menselijke fouten verkleinen.
 
 ## Inhoudsopgave
 
@@ -211,7 +211,7 @@ Bij een semigestructureerd interview wordt gewerkt met een vooraf opgestelde vra
 
 Voor dit onderzoek is één algemene interviewleidraad opgesteld, met ruimte voor afdelingsspecifieke vragen. Tijdens de interviews is onderzocht welke bedrijfsgegevens medewerkers gebruiken, waarvoor zij Exact Online gebruiken, welke knelpunten zij ervaren en welke KPI's voor hun werkzaamheden belangrijk zijn. Daarnaast is gevraagd welke informatie zij het belangrijkst vinden om in één oogopslag te kunnen zien.
 
-Alle interviews zijn op 10 november 2026 live afgenomen en met toestemming van de respondenten opgenomen. Op basis van de opnames is per interview een transcript gemaakt, dat tot en met 13 november 2026 is uitgewerkt tot een interviewverslag per respondent. Het verslag is na afloop aan iedere respondent voorgelegd. Alle vijf respondenten hebben bevestigd dat de inhoud juist is.
+Alle interviews zijn op 10 november 2026 live afgenomen en met toestemming van de respondenten opgenomen. Op basis van de opnames is per interview een transcript gemaakt, dat tot en met 13 november 2026 is uitgewerkt tot een interviewverslag per respondent. Het verslag is na afloop aan iedere respondent voorgelegd. Alle vijf respondenten hebben bevestigd dat de inhoud juist is. De interviewverslagen zijn als apart bestand bij dit rapport gevoegd.
 
 De investeerders zijn niet geïnterviewd, omdat zij indirect betrokken zijn en geen dagelijkse toegang tot het dashboard hebben. De Managing Director bepaalt welke informatie zij te zien krijgen en sprak namens hen.
 
@@ -312,7 +312,7 @@ De accountmanager B2B Sales richt zich op de prestaties van individuele dealers.
 
 De Customer Support Manager heeft voornamelijk behoefte aan informatie over voorraadbeheer en verkoophistorie. Hierbij zijn de actuele voorraadstanden, verkochte aantallen per productvariant en meest verkochte producten belangrijk. Daarnaast bestaat de wens om op basis van deze gegevens een besteladvies te kunnen opstellen.
 
-Overeenkomsten en verschillen
+**Overeenkomsten en verschillen**
 
 Ondanks de verschillende informatiebehoeften komt uit meerdere interviews naar voren dat verkoopgegevens een belangrijke rol spelen. Vooral de Managing Director, Head of Finance en CTO hebben behoefte aan inzicht in verkoopprestaties en de mogelijkheid om deze met andere gegevens te vergelijken.
 
@@ -444,7 +444,7 @@ Alle KPI's die tijdens de interviews zijn genoemd, kunnen met de beschikbare geg
 
 De voorraad bij dealers is hierbij een schatting. Deze wordt berekend door het aantal geleverde sloten te verminderen met het aantal sloten waarvan het serienummer door een eindklant is geactiveerd. Hierdoor kunnen sloten die al zijn verkocht, maar nog niet zijn geactiveerd, nog als voorraad bij de dealer worden meegeteld.
 
-Geconcludeerd kan worden dat de voorgestelde KPI's met de huidige beschikbare gegevens in Power BI kunnen worden weergegeven en berekend. Het dashboard is daarmee technisch haalbaar. Wel moet de forecast handmatig worden bijgewerkt wanneer deze verandert.
+Geconcludeerd kan worden dat de voorgestelde KPI's met de huidige beschikbare gegevens in Power BI kunnen worden weergegeven en berekend. Het dashboard is daarmee op basis van de beschikbare gegevens technisch haalbaar. Wel moet de forecast handmatig worden bijgewerkt wanneer deze verandert.
 
 ### 7.5 Beantwoording hoofdonderzoeksvraag
 
@@ -498,7 +498,6 @@ Voor de bouw van het dashboard worden de volgende stappen voorgesteld:
 ### 8.3 Samenvatting van de aanbevelingen
 
 Samenvattend wordt aanbevolen om één centraal Power BI-rapport te ontwikkelen met pagina's per afdeling en onderwerp, waarop de belangrijkste KPI's in één oogopslag zichtbaar zijn. Door gegevens centraal beschikbaar te maken en berekeningen te automatiseren, kan de tijd voor het handmatig verzamelen en verwerken van informatie worden verminderd en kan bij een correcte inrichting de kans op fouten worden verkleind. Zo sluit het dashboard aan bij de informatiebehoeften die tijdens de interviews naar voren zijn gekomen.
-
 
 
 ## 9. Bronnen
@@ -560,8 +559,8 @@ In deze bijlage worden de belangrijkste begrippen uit het onderzoeksrapport toeg
 | **Connector** | Een technische koppeling waarmee gegevens vanuit Exact Online naar Power BI worden overgebracht. |(Microsoft, 2026)|
 | **B2B (Business-to-Business)** | Verkoop van producten of diensten aan andere bedrijven, zoals dealers en winkels. |(Schot, 2026)|
 | **B2C (Business-to-Consumer)** | Verkoop van producten of diensten aan consumenten, bijvoorbeeld via webshops. |(Schot, 2026)|
-| **Doorverkoop** | Verkoop van een slot door een dealer aan een eindklant. Dit is iets anders dan de verkoop van TMD Locks aan de dealer. |(Interview accountmanager B2B Sales, 2026)|
-| **Activatie (serienummer)** | Het registreren van het serienummer van een slot door de eindklant via de app. Hiermee wordt vastgesteld dat een slot aan een eindklant is doorverkocht. |(Interview accountmanager B2B Sales, 2026)|
+| **Doorverkoop** | Verkoop van een slot door een dealer aan een eindklant. Dit is iets anders dan de verkoop van TMD Locks aan de dealer. | Interview accountmanager B2B Sales (zie interviewverslagen) |
+| **Activatie (serienummer)** | Het registreren van het serienummer van een slot door de eindklant via de app. Hiermee wordt vastgesteld dat een slot aan een eindklant is doorverkocht. | Interview accountmanager B2B Sales (zie interviewverslagen) |
 | **Forecast** | Een prognose van toekomstige bedrijfsresultaten, bijvoorbeeld de verwachte omzet of verkoopcijfers. |(De Snoo, 2026)|
 | **ROAS (Return on Ad Spend)** | De B2C-omzet gedeeld door de advertentiekosten. Deze verhouding laat zien hoeveel omzet iedere bestede advertentie-euro oplevert. Platforms als Google Ads rekenen met omzet die aan advertenties is toegeschreven, waardoor de cijfers kunnen afwijken. |(Google, z.d.)|
 | **Performance marketing** | Een vorm van online marketing die gericht is op meetbare resultaten, zoals klikken, aanvragen of verkopen. Campagnes worden beoordeeld en bijgestuurd op basis van deze resultaten. |(Shopify, 2026)|
@@ -579,7 +578,7 @@ Deze bijlage hoort bij hoofdstuk 2. De tabel laat per betrokken partij zien wat 
 | **Sales B2C** | Inzicht in verkoopcijfers via onder andere Amazon en Decathlon, verkoopontwikkelingen en de beschikbare interne magazijnvoorraad. | De informatiebehoeften rondom B2C-verkoop zijn besproken met de CTO en de Managing Director. |
 | **Marketing** | Inzicht in advertentiekosten, advertentiekosten per verkocht slot en verkoopontwikkelingen. | De CTO is geïnterviewd over marketingprestaties en advertentiekosten, omdat hij verantwoordelijk is voor de analyse van marketinguitgaven. |
 | **Inkoop en logistiek** | Inzicht in actuele voorraadniveaus, beschikbare sloten en verwachte leveringen. | De Customer Support Manager is geïnterviewd over voorraad- en inkoopinformatie, omdat de voorraadanalyses door deze functie worden uitgevoerd. |
-| **Investeerders** | Inzicht in omzet, winst, verkoopprestaties en de voortgang ten opzichte van forecasts. | Zijn indirect betrokken en niet geïnterviewd. Zij ontvangen bedrijfsresultaten via presentaties of screenshots en hebben geen dagelijkse toegang tot het dashboard. De Managing Director bepaalt welke informatie aan de investeerders wordt getoond, voornamelijk de totale verkoop B2B en B2C, en heeft in dit onderzoek namens hen gesproken. |
+| **Investeerders** | Inzicht in omzet, winst, verkoopprestaties en de voortgang ten opzichte van forecasts. | Zij zijn indirect betrokken en niet geïnterviewd. Zij ontvangen bedrijfsresultaten via presentaties of screenshots en hebben geen dagelijkse toegang tot het dashboard. De Managing Director bepaalt welke informatie aan de investeerders wordt getoond, voornamelijk de totale verkoop B2B en B2C, en heeft in dit onderzoek namens hen gesproken. |
 
 
 
@@ -690,3 +689,4 @@ Deze bijlage hoort bij paragraaf 8.1. De tabel laat per dashboardpagina zien voo
 |1.4|26-11-2026| - verbeteren|
 |1.5|28-11-2026| - verbeteren|
 |1.7|29-11-2026| - laatste puntjes verwerken|
+|2|29-11-2026| - laatste puntjes verwerken|
